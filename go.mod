@@ -1,4 +1,4 @@
-module github.com/joshuaferrara/go-satellite
+module github.com/siritinga/go-satellite
 
 go 1.13
 
