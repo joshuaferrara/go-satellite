@@ -1,5 +1,5 @@
 # satellite
-    import "github.com/joshuaferrara/go-satellite"
+    import "github.com/siritinga/go-satellite"
 
 ## Intro
 
