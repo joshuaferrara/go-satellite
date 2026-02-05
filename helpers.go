@@ -28,6 +28,43 @@ type LookAngles struct {
 	Az, El, Rg float64
 }
 
+func satnumstr2int(s string) int64 {
+	var n int64
+	if s[0] <= '9' {
+		return parseInt(s)
+	} else {
+		// satnum might start with a letter as its first "digit". A stands for 10, B for 11, etc
+		// I and O are skipped
+		n = int64(s[0]-55) * 10000
+		if n > 17 {
+			n -= 10000
+		}
+		if n > 22 {
+			n -= 10000
+		}
+		n += parseInt(s[1:])
+		return n
+	}
+
+}
+
+func satnumint2str(n int64) string {
+	if n > 99999 {
+		firstDigit := (n / 10000)
+		if firstDigit > 22 {
+			firstDigit += 1
+		}
+		if firstDigit > 17 {
+			firstDigit += 1
+		}
+		firstDigit += 55
+		remainder := n % 100000
+		return string(rune(firstDigit)) + strconv.FormatInt(remainder, 10)
+	} else {
+		return strconv.FormatInt(n, 10)
+	}
+}
+
 // Parses a two line element dataset into a Satellite struct
 func ParseTLE(line1, line2 string, gravConst Gravity) (sat Satellite) {
 	sat.Line1 = line1
@@ -37,7 +74,7 @@ func ParseTLE(line1, line2 string, gravConst Gravity) (sat Satellite) {
 	sat.whichconst = getGravConst(gravConst)
 
 	// LINE 1 BEGIN
-	sat.satnum = parseInt(strings.TrimSpace(line1[2:7]))
+	sat.satnum = satnumstr2int(strings.TrimSpace(line1[2:7]))
 	sat.epochyr = parseInt(line1[18:20])
 	sat.epochdays = parseFloat(line1[20:32])
 
