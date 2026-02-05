@@ -4,7 +4,6 @@ import (
 	. "github.com/onsi/ginkgo"
 	. "github.com/onsi/gomega"
 
-	"strconv"
 	"strings"
 	"testing"
 )
@@ -73,6 +72,24 @@ var _ = Describe("go-satellite", func() {
 			Expect(sat.argpo).To(Equal(207.6))
 			Expect(sat.mo).To(Equal(143.935))
 			Expect(sat.no).To(Equal(1.20231981))
+		})
+
+		It("should return correctly parsed values for given UNASSIGNED satellite #T0438", func() {
+			sat := ParseTLE("1 T0438U          26031.98716383  .00001388  00000-0  58753-3 0  9993", "2 T0438  88.9232 285.9676 0215429 217.6912 140.9018 14.13322406 74294", "wgs84")
+
+			Expect(sat.satnum).To(Equal(int64(270438)))
+			Expect(sat.epochyr).To(Equal(int64(26)))
+			Expect(sat.epochdays).To(Equal(31.98716383))
+			Expect(sat.ndot).To(Equal(1.388e-5))
+			Expect(sat.nddot).To(Equal(0.0))
+			Expect(sat.bstar).To(Equal(.58753e-3))
+
+			Expect(sat.inclo).To(Equal(88.9232))
+			Expect(sat.nodeo).To(Equal(285.9676))
+			Expect(sat.ecco).To(Equal(0.0215429))
+			Expect(sat.argpo).To(Equal(217.6912))
+			Expect(sat.mo).To(Equal(140.9018))
+			Expect(sat.no).To(Equal(14.13322406))
 		})
 	})
 
@@ -278,7 +295,7 @@ func propagationTest(testCase PropagationTestCase) {
 	lines := strings.Split(testCase.testData, "\n")
 
 	for _, line := range lines {
-		Context("Satnum "+strconv.FormatInt(satrec.satnum, 10), func() {
+		Context("Satnum "+satnumint2str(satrec.satnum), func() {
 			theoData := strings.Split(line, " ")
 
 			theoPos := Vector3{X: parseFloat(theoData[1]), Y: parseFloat(theoData[2]), Z: parseFloat(theoData[3])}
