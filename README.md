@@ -126,6 +126,36 @@ func TLEToSat(line1, line2 string, gravConst Gravity) Satellite
 ```
 Converts a two line element data set into a Satellite struct and runs sgp4init
 
+#### Satellite accessors
+
+The orbital parameters parsed from the TLE are stored on unexported fields so the
+SGP4 port can keep the short names used by the reference implementation. Use the
+following read-only accessors to read them:
+
+```go
+func (s Satellite) Satnum() int64            // NORAD catalog number
+func (s Satellite) EpochYear() int64         // two-digit epoch year
+func (s Satellite) EpochDays() float64       // fractional day of year of the epoch
+func (s Satellite) JDSatEpoch() float64      // Julian date of the epoch (set by TLEToSat)
+func (s Satellite) MeanMotionDot() float64   // first derivative of mean motion (ndot)
+func (s Satellite) MeanMotionDDot() float64  // second derivative of mean motion (nddot)
+func (s Satellite) BStar() float64           // SGP4 drag term (bstar)
+func (s Satellite) Inclination() float64     // inclination (inclo)
+func (s Satellite) RightAscension() float64  // RAAN (nodeo)
+func (s Satellite) Eccentricity() float64    // eccentricity (ecco)
+func (s Satellite) ArgumentOfPerigee() float64 // argument of perigee (argpo)
+func (s Satellite) MeanAnomaly() float64     // mean anomaly (mo)
+func (s Satellite) MeanMotion() float64      // mean motion (no)
+func (s Satellite) ApogeeAltitude() float64  // apogee altitude in Earth radii (alta)
+func (s Satellite) PerigeeAltitude() float64 // perigee altitude in Earth radii (altp)
+func (s Satellite) GravityConstants() GravConst // gravity model constants
+```
+
+Unit note: after `ParseTLE` the values are exactly as they appear in the TLE
+(angles in degrees, mean motion in revolutions per day, `JDSatEpoch` zero).
+After `TLEToSat` (which also runs `sgp4init`) angular quantities are in radians,
+the mean motion is in radians per minute, and `JDSatEpoch` is populated.
+
 #### type Vector3
 
 ```go
