@@ -50,7 +50,7 @@ func sgp4init(opsmode *string, epoch float64, satrec *Satellite) (position, velo
 				sfour = 20.0
 			}
 
-			qzms24temp := (128.0 - sfour) / radiusearthkm
+			qzms24temp := (120.0 - sfour) / radiusearthkm
 			qzms24 = qzms24temp * qzms24temp * qzms24temp * qzms24temp
 			sfour = sfour/radiusearthkm + 1.0
 		}
